@@ -19,6 +19,13 @@ score = 0
 
 win.addch(food[0],food[1],"O")
 
+opposite = {
+    curses.KEY_LEFT: curses.KEY_RIGHT,
+    curses.KEY_RIGHT: curses.KEY_LEFT,
+    curses.KEY_UP: curses.KEY_DOWN,
+    curses.KEY_DOWN: curses.KEY_UP,
+}
+
 while key!=ESC:
     
     win.addstr(0,2," Score: " + str(score) + " ")
@@ -27,6 +34,14 @@ while key!=ESC:
     prev_key = key
     event = win.getch()
     key = event if event != -1 else prev_key
+
+    if key == ESC:
+        break
+
+    # reversing won't kill the snake
+    if key not in opposite or key == opposite[prev_key]:
+        key = prev_key
+    
     if key not in [curses.KEY_LEFT, curses.KEY_RIGHT, curses.KEY_UP, curses.KEY_DOWN, ESC]:
         key = prev_key
 
